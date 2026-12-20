@@ -137,7 +137,7 @@ class Counter:
 #the wave class
 class Wave(GameThing):
     def __init__(self, up):
-        super().__init__(screen_x + SCREEN_WIDTH, (not up)*SCREEN_HEIGHT + ((up-1) * wave_sheet.get_frame(0, 0).get_height() * 12), wave_sheet.get_frame(0, 0), 12, spritesheet=[wave_sheet, 150])
+        super().__init__(screen_x + SCREEN_WIDTH, (not up)*SCREEN_HEIGHT + ((up-1) * wave_sheet.get_frame(0, 0).get_height() * 12), pygame.transform.flip(wave_sheet.get_frame(0, 0), False, bool(up)), 12, spritesheet=[wave_sheet, 150])
         self.up = up
     #move the wave left
     def move(self):
